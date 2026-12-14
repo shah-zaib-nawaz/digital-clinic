@@ -112,7 +112,7 @@ const FALLBACK_DOCTORS = [
     reviewCount: 167,
     yearsOfExperience: 16,
     consultationFee: 120,
-    avatarUrl: 'https://images.unsplash.com/photo-1594824813587-f13880eb6d8a?q=80&w=400&auto=format&fit=crop',
+    avatarUrl: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=400&auto=format&fit=crop',
     bio: 'Dedicated pediatrician passionate about developmental milestones, adolescent wellness, and family-centered pediatric care.',
     isAccepting: true,
   },

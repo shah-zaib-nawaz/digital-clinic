@@ -118,7 +118,7 @@ const DOCTORS = [
     averageRating: 5.0,
     reviewCount: 62,
     isAcceptingPatients: true,
-    avatarUrl: 'https://images.unsplash.com/photo-1594824813587-f13880eb6d8a?q=80&w=400&auto=format&fit=crop',
+    avatarUrl: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=400&auto=format&fit=crop',
     bio: 'Dr. Elena Chen is an internationally recognized dermatologic surgeon specializing in early skin cancer detection, Mohs micrographic surgery, and aesthetic facial reconstruction. She graduated top of her class from Harvard Medical School.',
   },
   {
@@ -182,7 +182,7 @@ const DOCTORS = [
     averageRating: 4.9,
     reviewCount: 45,
     isAcceptingPatients: true,
-    avatarUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=400&auto=format&fit=crop',
+    avatarUrl: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?q=80&w=400&auto=format&fit=crop',
     bio: 'Dr. Sofia Rodriguez is an orthopedic sports surgeon who has treated collegiate and Olympic athletes. She specializes in minimally invasive ACL reconstructions, rotator cuff repairs, and cartilage restoration.',
   },
   {
@@ -214,7 +214,7 @@ const DOCTORS = [
     averageRating: 4.8,
     reviewCount: 38,
     isAcceptingPatients: true,
-    avatarUrl: 'https://images.unsplash.com/photo-1594824813587-f13880eb6d8a?q=80&w=400&auto=format&fit=crop',
+    avatarUrl: 'https://images.unsplash.com/photo-1638202993928-7267aad84c31?q=80&w=400&auto=format&fit=crop',
     bio: 'Dr. Aisha Tariq provides specialized care for chronic refractory migraines, trigeminal neuralgia, and multiple sclerosis, incorporating neuro-modulatory devices and targeted monoclonal antibody therapies.',
   },
   {
@@ -229,7 +229,7 @@ const DOCTORS = [
     averageRating: 4.7,
     reviewCount: 33,
     isAcceptingPatients: true,
-    avatarUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=400&auto=format&fit=crop',
+    avatarUrl: 'https://images.unsplash.com/photo-1622902046580-2b47f47f5471?q=80&w=400&auto=format&fit=crop',
     bio: 'Dr. Julian Croft leads cognitive neurological assessments, early Alzheimer detection, and secondary stroke prevention. He integrates detailed neuro-imaging with individualized neuro-protective therapies.',
   },
 
@@ -246,7 +246,7 @@ const DOCTORS = [
     averageRating: 4.9,
     reviewCount: 82,
     isAcceptingPatients: true,
-    avatarUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=400&auto=format&fit=crop',
+    avatarUrl: 'https://images.unsplash.com/photo-1618498082410-b4aa22193b38?q=80&w=400&auto=format&fit=crop',
     bio: 'Dr. Thomas Wright has served as a senior internist for two decades, delivering comprehensive preventive wellness checkups, hypertension control, metabolic syndrome reversal, and integrated health screenings.',
   },
   {
@@ -261,7 +261,7 @@ const DOCTORS = [
     averageRating: 4.8,
     reviewCount: 43,
     isAcceptingPatients: true,
-    avatarUrl: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?q=80&w=400&auto=format&fit=crop',
+    avatarUrl: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=400&auto=format&fit=crop',
     bio: 'Dr. Hannah Kim is dedicated to patient empowerment, holistic chronic disease management, and specialized women’s wellness through every stage of adulthood.',
   },
 ];

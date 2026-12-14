@@ -37,6 +37,99 @@ export interface ChatMessage {
   isEmergency?: boolean;
 }
 
+function renderInlineFormatting(text: string): React.ReactNode[] {
+  // Parse **bold**, *italic*, and `code` safely into React elements without dangerouslySetInnerHTML
+  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
+  const parts = text.split(tokenRegex);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-foreground">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="px-1 py-0.5 rounded bg-background/80 border border-border/50 font-mono text-[11px]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={idx} className="italic">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function FormattedAssistantMessage({ content }: { content: string }) {
+  if (!content) {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+        <Loader2 className="h-3 w-3 animate-spin" />
+        Thinking...
+      </span>
+    );
+  }
+
+  const lines = content.split(/\r?\n/);
+
+  return (
+    <div className="space-y-1.5 leading-relaxed">
+      {lines.map((rawLine, i) => {
+        const trimmed = rawLine.trim();
+        if (!trimmed) {
+          return <div key={i} className="h-1" />;
+        }
+
+        // Headings (### Title)
+        const headingMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+        if (headingMatch) {
+          return (
+            <div key={i} className="font-semibold text-foreground pt-1">
+              {renderInlineFormatting(headingMatch[1])}
+            </div>
+          );
+        }
+
+        // Bullet points (- item or * item)
+        const bulletMatch = rawLine.match(/^\s*[-*•]\s+(.+)$/);
+        if (bulletMatch) {
+          return (
+            <div key={i} className="flex items-start gap-2 pl-2">
+              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary/70 shrink-0" />
+              <span className="flex-1">{renderInlineFormatting(bulletMatch[1])}</span>
+            </div>
+          );
+        }
+
+        // Numbered list items (1. **Dr. Marcus Vance**)
+        const numberedMatch = rawLine.match(/^\s*(\d+)\.\s+(.+)$/);
+        if (numberedMatch) {
+          return (
+            <div key={i} className="flex items-start gap-2 pt-1">
+              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-primary/15 text-primary font-semibold text-[10px] shrink-0 mt-0.5">
+                {numberedMatch[1]}
+              </span>
+              <span className="flex-1">{renderInlineFormatting(numberedMatch[2])}</span>
+            </div>
+          );
+        }
+
+        return <p key={i}>{renderInlineFormatting(trimmed)}</p>;
+      })}
+    </div>
+  );
+}
+
 export function ReceptionistWidget() {
   const router = useRouter();
   const [isOpen, setIsOpen] = React.useState(false);
@@ -266,11 +359,15 @@ export function ReceptionistWidget() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-sm ${
                     m.role === 'user'
-                      ? 'bg-primary text-primary-foreground rounded-br-none'
-                      : 'bg-muted/70 text-foreground border border-border/40 rounded-bl-none whitespace-pre-wrap'
+                      ? 'bg-primary text-primary-foreground rounded-br-none whitespace-pre-wrap'
+                      : 'bg-muted/70 text-foreground border border-border/40 rounded-bl-none'
                   }`}
                 >
-                  {m.content}
+                  {m.role === 'assistant' ? (
+                    <FormattedAssistantMessage content={m.content} />
+                  ) : (
+                    m.content
+                  )}
                 </div>
 
                 {/* Emergency Escalation Notice */}
