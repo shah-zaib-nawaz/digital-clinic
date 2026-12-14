@@ -10,11 +10,7 @@ if (!process.env.MONGODB_URI) {
   dotenv.config({ path: '.env.local' });
 }
 
-const uri = process.env.MONGODB_URI;
-
-if (!uri) {
-  throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
-}
+const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/digital_clinic';
 
 declare global {
   var _mongoAuthClient: MongoClient | undefined;
