@@ -4,13 +4,14 @@
 [![GitHub Repository](https://img.shields.io/badge/GitHub-shah--zaib--nawaz%2Fdigital--clinic-181717?style=flat&logo=github)](https://github.com/shah-zaib-nawaz/digital-clinic)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![HIPAA Ready](https://img.shields.io/badge/Compliance-HIPAA--Ready-emerald.svg)](https://en.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act)
-[![Next.js 16.4](https://img.shields.io/badge/Next.js-16.4.2_LTS-black?style=flat&logo=next.js)](https://nextjs.org/)
+[![Next.js 16.5](https://img.shields.io/badge/Next.js-16.5.1-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19.3.0-blue?style=flat&logo=react)](https://react.dev/)
 [![TypeScript 7.0](https://img.shields.io/badge/TypeScript-7.0_tsgo-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4.3.3-38B2AC?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
 [![MongoDB 7.7](https://img.shields.io/badge/MongoDB-7.7.0_Replica_Set-47A248?style=flat&logo=mongodb)](https://www.mongodb.com/)
 [![Better Auth 1.7](https://img.shields.io/badge/Better_Auth-1.7.12_RBAC-purple?style=flat)](https://better-auth.com/)
 [![Vercel AI SDK v7](https://img.shields.io/badge/Vercel_AI_SDK-v7_(ai@7.0.148)-black?style=flat)](https://sdk.vercel.ai/)
+[![Sentry 11](https://img.shields.io/badge/Sentry-11.27.0-362D59?style=flat&logo=sentry)](https://sentry.io/)
 [![Vitest 5.0](https://img.shields.io/badge/Vitest-5.0.5-6E9F18?style=flat&logo=vitest)](https://vitest.dev/)
 [![Playwright 1.64](https://img.shields.io/badge/Playwright-1.64.1_WebMCP-2EAD33?style=flat&logo=playwright)](https://playwright.dev/)
 
@@ -22,7 +23,7 @@ An enterprise-grade outpatient clinical scheduling, telehealth, electronic healt
 
 ```mermaid
 flowchart TD
-    subgraph Client["Frontend Layer (Next.js 16.4 + React 19)"]
+    subgraph Client["Frontend Layer (Next.js 16.5 + React 19)"]
         PublicDir["Public Doctor Directory ('use cache')"]
         BookWizard["5-Step Booking Wizard (5-min TTL Hold)"]
         AIChat["AI Receptionist Widget (HMAC HITL Cards)"]
@@ -162,8 +163,12 @@ MONGODB_URI="mongodb+srv://<user>:<password>@cluster0.mongodb.net/digital_clinic
 BETTER_AUTH_SECRET="generate-a-64-character-hex-secret-here"
 BETTER_AUTH_URL="http://localhost:3000"
 
-# AI Receptionist (Vercel AI SDK v7 & OpenAI gpt-4o)
+# AI Receptionist (OpenAI, Vercel AI Gateway, or Free OpenAI-Compatible Providers: Gemini / Groq / OpenRouter / Ollama)
 OPENAI_API_KEY="sk-proj-..."
+# Optional: route through a free provider or Vercel AI Gateway
+# OPENAI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai/"
+# OPENAI_MODEL="gemini-2.5-flash"
+# AI_GATEWAY_API_KEY="vck_..."
 AI_HMAC_SECRET="generate-a-separate-32-character-hmac-secret-for-tool-approvals"
 AI_DAILY_SPEND_CAP_USD="50.0"
 
@@ -176,6 +181,10 @@ CLOUDINARY_API_SECRET="your-api-secret"
 RESEND_API_KEY="re_..."
 EMAIL_FROM="Digital Clinic <notifications@yourdomain.com>"
 ENABLE_TWILIO_SMS="false"
+
+# Sentry Error & Performance Monitoring (Optional)
+NEXT_PUBLIC_SENTRY_DSN="https://...@sentry.io/..."
+SENTRY_AUTH_TOKEN="sntrys_..."
 ```
 
 ### 4. Seed Database
