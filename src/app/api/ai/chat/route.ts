@@ -1,7 +1,8 @@
 import { streamText, stepCountIs } from 'ai';
 import { NextRequest } from 'next/server';
-import { clinicalModel } from '@/lib/ai/models';
+import { clinicalModel, hasConfiguredAiKey } from '@/lib/ai/models';
 import { clinicalTools } from '@/lib/ai/tools';
+import { isRedFlagEmergency } from '@/lib/ai/guardrails';
 import { getSession } from '@/lib/session';
 import { connectDB } from '@/lib/db';
 import { ChatLog } from '@/models/ChatLog';
@@ -12,12 +13,22 @@ export async function POST(req: NextRequest) {
     const session = await getSession();
     const userId = session?.user?.id;
 
-    // Check if API key or Gateway is configured
-    const hasApiKey =
-      Boolean(process.env.OPENAI_API_KEY) ||
-      Boolean(process.env.AI_GATEWAY_API_KEY);
+    // Deterministic emergency red-flag check before calling any external LLM
+    const lastUserMsg = Array.isArray(messages)
+      ? [...messages].reverse().find((m: any) => m?.role === 'user')?.content
+      : undefined;
 
-    if (!hasApiKey) {
+    if (typeof lastUserMsg === 'string') {
+      const emergency = isRedFlagEmergency(lastUserMsg);
+      if (emergency.isEmergency) {
+        return new Response(
+          `🚨 MEDICAL EMERGENCY DETECTED: ${emergency.guidance || 'Please dial 911 or go to the nearest emergency room immediately.'}`,
+          { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+        );
+      }
+    }
+
+    if (!hasConfiguredAiKey) {
       // Offline fallback stream for development
       const encoder = new TextEncoder();
       const mockStream = new ReadableStream({

@@ -18,7 +18,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-background font-sans antialiased text-foreground">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-background font-sans antialiased text-foreground"
+      >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Suspense fallback={null}>
             <AuthProvider>

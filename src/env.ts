@@ -20,6 +20,10 @@ const serverEnvSchema = z.object({
     .min(32, 'AI_HMAC_SECRET must be at least 32 characters')
     .default('dev-hmac-secret-at-least-32-chars-long-clinic-ai-token'),
   OPENAI_API_KEY: z.string().optional(),
+  OPENAI_BASE_URL: z.string().optional(),
+  OPENAI_MODEL: z.string().optional(),
+  AI_GATEWAY_API_KEY: z.string().optional(),
+  AI_GATEWAY_URL: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
   AI_DAILY_SPEND_CAP_USD: z.coerce.number().positive().default(50.0),

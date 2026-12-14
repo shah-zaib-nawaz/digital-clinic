@@ -82,11 +82,11 @@ export function AiAssistantPreview() {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-foreground">Clinic AI Receptionist</h4>
-                  <p className="text-[10px] text-emerald-500 font-medium">Online · Verified Vercel AI SDK v7</p>
+                  <p className="text-[10px] text-emerald-500 font-medium">Online · 24/7 Clinical Triage</p>
                 </div>
               </div>
               <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
-                gpt-4o
+                911 Guardrail
               </span>
             </div>
 
