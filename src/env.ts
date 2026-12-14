@@ -26,6 +26,7 @@ const serverEnvSchema = z.object({
   AI_GATEWAY_URL: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
+  SENTRY_AUTH_TOKEN: z.string().optional(),
   AI_DAILY_SPEND_CAP_USD: z.coerce.number().positive().default(50.0),
   AI_RATE_LIMIT_PER_MINUTE: z.coerce.number().positive().default(20),
 });
